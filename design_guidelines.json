@@ -1,0 +1,131 @@
+{
+  "identity": {
+    "name": "E1_Retro_Archivist",
+    "tone": "Nostalgic, Raw, Chaotic but Curated, Digital Scrapbook",
+    "core_philosophy": "The internet used to be messy and personal. Bring that back. Reject polished minimalist SaaS. Embrace texture, asymmetry, and raw HTML aesthetics."
+  },
+  "typography": {
+    "primary_font": "Special Elite",
+    "secondary_font": "VT323",
+    "body_font": "Courier Prime",
+    "google_fonts_import": "https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Special+Elite&family=VT323&display=swap",
+    "usage": {
+      "headings": "font-family: 'Special Elite', cursive; letter-spacing: -0.05em;",
+      "subheadings": "font-family: 'VT323', monospace; text-transform: uppercase; letter-spacing: 0.1em;",
+      "body": "font-family: 'Courier Prime', monospace; line-height: 1.6;",
+      "ui_elements": "font-family: 'VT323', monospace; font-size: 1.2rem;"
+    }
+  },
+  "colors": {
+    "palette": {
+      "background": {
+        "paper": "#fdfbf7",
+        "cork": "#e2cca9",
+        "terminal": "#1a1a1a"
+      },
+      "postits": {
+        "yellow": "#fef08a",
+        "pink": "#fbcfe8",
+        "blue": "#bfdbfe",
+        "green": "#bbf7d0"
+      },
+      "retro_ui": {
+        "win95_gray": "#c0c0c0",
+        "win95_blue": "#000080",
+        "win95_border_light": "#ffffff",
+        "win95_border_dark": "#808080"
+      },
+      "text": {
+        "ink": "#1a1a1a",
+        "faded": "#57534e",
+        "terminal_green": "#4ade80"
+      }
+    },
+    "gradients": {
+      "tape_overlay": "linear-gradient(45deg, rgba(255,255,255,0.2) 25%, rgba(255,255,255,0.5) 50%, rgba(255,255,255,0.2) 75%)"
+    }
+  },
+  "layout_strategies": {
+    "bulletin_board": {
+      "type": "masonry_grid",
+      "gap": "gap-8",
+      "container": "relative w-full min-h-screen p-8 bg-[url('https://images.unsplash.com/photo-1558051815-0f18e64e6280?crop=entropy&cs=srgb&fm=jpg&q=85')] bg-cover bg-fixed",
+      "item_rotation": "Randomly rotate items between -3deg and 3deg for organic feel."
+    },
+    "class_page": {
+      "type": "digital_shrine",
+      "structure": "Central hero image (class photo) surrounded by 'orbiting' memories (thumbnails)."
+    },
+    "auth_page": {
+      "type": "guestbook_login",
+      "style": "Center card styled like a physical guestbook or an old-school login terminal."
+    }
+  },
+  "components": {
+    "PostIt": {
+      "base": "aspect-square p-6 shadow-lg transition-transform hover:scale-110 hover:z-50 cursor-pointer",
+      "variants": ["bg-[#fef08a]", "bg-[#fbcfe8]", "bg-[#bfdbfe]"],
+      "decoration": "Add a pseudo-element 'tape' at the top center using CSS."
+    },
+    "Polaroid": {
+      "base": "bg-white p-4 pb-12 shadow-xl rotate-1 transition-transform hover:rotate-0 hover:scale-105",
+      "image_style": "aspect-square object-cover grayscale-[20%] hover:grayscale-0 transition-all",
+      "caption_font": "font-handwriting (Special Elite)"
+    },
+    "RetroButton": {
+      "style": "bg-[#c0c0c0] border-t-2 border-l-2 border-white border-b-2 border-r-2 border-[#808080] active:border-t-[#808080] active:border-l-[#808080] active:border-b-white active:border-r-white text-black font-bold px-4 py-1 active:translate-y-0.5",
+      "font": "VT323"
+    },
+    "Thumbtack": {
+      "implementation": "Use a round div with a radial gradient (red/black) and a drop shadow, positioned absolute -top-3 left-1/2 -translate-x-1/2."
+    }
+  },
+  "visual_enhancers": {
+    "textures": {
+      "paper_overlay": "pointer-events-none fixed inset-0 z-50 opacity-[0.03] mix-blend-multiply bg-[url('https://images.unsplash.com/photo-1617565085015-13cb9d366120?crop=entropy&cs=srgb&fm=jpg&q=85')] bg-repeat"
+    },
+    "decorations": [
+      "Washi tape strips (CSS)",
+      "Thumbtacks (CSS/SVG)",
+      "Paper clips (SVG)",
+      "Doodles (SVG)"
+    ]
+  },
+  "motion": {
+    "hover_effects": "spring-physics scale (1.05)",
+    "page_transitions": "fade-in with slight slide-up",
+    "interactions": {
+      "flip": "preserve-3d style for photos to reveal back-of-photo notes.",
+      "zoom": "layout-id shared element transition for post-it expansion."
+    }
+  },
+  "accessibility": {
+    "contrast": "Ensure text on post-its is dark (#1a1a1a) for readability.",
+    "focus_states": "Thick dashed black outlines (2px) for keyboard focus (old-school browser style).",
+    "reduced_motion": "Disable tilt/random rotation on reduced-motion preference."
+  },
+  "image_urls": {
+    "textures": {
+      "cork": "https://images.unsplash.com/photo-1558051815-0f18e64e6280?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "crumpled_paper": "https://images.unsplash.com/photo-1617565085015-13cb9d366120?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "lined_paper": "https://images.unsplash.com/photo-1617565085015-13cb9d366120?crop=entropy&cs=srgb&fm=jpg&q=85"
+    },
+    "placeholders": {
+      "polaroid_frame": "https://images.unsplash.com/photo-1544363663-1a90824cc945?crop=entropy&cs=srgb&fm=jpg&q=85"
+    }
+  },
+  "instructions_to_main_agent": [
+    "1. INSTALL FONTS: Add the Google Fonts link to the index.html head immediately.",
+    "2. GLOBAL TEXTURE: Apply the 'paper_overlay' texture to the entire app body to unify the aesthetic.",
+    "3. COMPONENT CONSTRUCTION: Build the 'PostIt' and 'Polaroid' as reusable React components. Do NOT just use raw divs everywhere.",
+    "4. GRID SYSTEM: Use 'masonry-grid' or a responsive flex-wrap layout for the bulletin board. Do not use a rigid table grid.",
+    "5. NOSTALGIA OVER MINIMALISM: It is okay to use borders, shadows, and textures. Do not make it look like a Vercel dashboard.",
+    "6. FLIP ANIMATION: Implement the photo flip using CSS 'backface-visibility: hidden' and 'transform: rotateY(180deg)'.",
+    "7. ICONS: Use 'lucide-react' but style them to look like sketches or stamps if possible."
+  ],
+  "universal_guidelines": {
+    "do_not_use": ["Inter font for headings", "Gradients without purpose", "Flat design without texture"],
+    "must_do": ["Use 'data-testid' for all interactive elements", "Ensure mobile responsiveness despite the complex layout"],
+    "toast_library": "sonner"
+  }
+}

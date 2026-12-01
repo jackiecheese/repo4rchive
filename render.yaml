@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: rchive-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements-supabase.txt
+    startCommand: uvicorn server:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_DB_URL
+        sync: false
+      - key: SUPABASE_STORAGE_BUCKET
+        value: yearbook-private
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      - key: APP_BASE_URL
+        value: https://rchive.us
+      - key: CORS_ORIGINS
+        value: https://rchive.us,https://www.rchive.us

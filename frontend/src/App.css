@@ -1,0 +1,416 @@
+/* Additional App-specific styles */
+
+/* Rotation classes for organic feel */
+.rotate-slight-1 { transform: rotate(-2deg); }
+.rotate-slight-2 { transform: rotate(1deg); }
+.rotate-slight-3 { transform: rotate(-1deg); }
+.rotate-slight-4 { transform: rotate(2deg); }
+.rotate-slight-5 { transform: rotate(-3deg); }
+
+/* Class code display */
+.code-display {
+  font-family: 'VT323', monospace;
+  font-size: 2rem;
+  letter-spacing: 0.3em;
+  background: var(--terminal);
+  color: var(--terminal-green);
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--terminal-green);
+}
+
+/* Member card styles */
+.member-card {
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  padding: 1rem;
+  position: relative;
+  transition: transform 0.2s;
+}
+
+.member-card:hover {
+  transform: translateY(-2px);
+}
+
+.member-card::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  width: 100%;
+  height: 100%;
+  background: var(--ink);
+  z-index: -1;
+}
+
+/* Upload area */
+.upload-zone {
+  border: 3px dashed var(--faded);
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    rgba(0,0,0,0.02) 10px,
+    rgba(0,0,0,0.02) 20px
+  );
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.upload-zone:hover,
+.upload-zone.drag-over {
+  border-color: var(--ink);
+  background-color: rgba(254, 240, 138, 0.2);
+}
+
+/* Time capsule item */
+.capsule-item {
+  position: relative;
+  background: white;
+  border: 1px solid var(--faded);
+  overflow: hidden;
+}
+
+.capsule-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 30px 30px 0;
+  border-color: transparent var(--paper) transparent transparent;
+  box-shadow: -2px 2px 2px rgba(0,0,0,0.1);
+}
+
+/* Navigation styles */
+.nav-link {
+  font-family: 'VT323', monospace;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.5rem 1rem;
+  border: 2px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.nav-link:hover {
+  border: 2px solid var(--ink);
+}
+
+.nav-link.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Dialog/Modal backdrop */
+.modal-backdrop {
+  background: rgba(26, 26, 26, 0.8);
+  backdrop-filter: blur(4px);
+}
+
+/* Color picker for post-its */
+.color-option {
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--ink);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.color-option:hover {
+  transform: scale(1.1);
+}
+
+.color-option.selected {
+  box-shadow: 0 0 0 3px var(--ink);
+}
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 3rem;
+  border: 2px dashed var(--faded);
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 10px,
+    rgba(0,0,0,0.01) 10px,
+    rgba(0,0,0,0.01) 20px
+  );
+}
+
+/* MySpace-inspired Profile Styles */
+.myspace-profile {
+  background: linear-gradient(180deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  min-height: 100vh;
+}
+
+.myspace-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.myspace-header {
+  background: linear-gradient(90deg, #ff006e, #8338ec, #3a86ff);
+  padding: 3px;
+  margin-bottom: 1rem;
+}
+
+.myspace-header-inner {
+  background: #1a1a2e;
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.myspace-section {
+  background: rgba(255,255,255,0.95);
+  border: 3px solid #000;
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+.myspace-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 25px;
+  background: linear-gradient(90deg, #ff006e, #8338ec);
+}
+
+.myspace-section-title {
+  background: linear-gradient(90deg, #ff006e, #8338ec);
+  color: white;
+  padding: 0.25rem 0.75rem;
+  font-family: 'VT323', monospace;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  display: inline-block;
+  margin-bottom: 0;
+}
+
+.myspace-section-content {
+  padding: 1rem;
+  padding-top: 2rem;
+}
+
+.myspace-sidebar {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .myspace-layout {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 1rem;
+  }
+  .myspace-sidebar {
+    width: 300px;
+  }
+}
+
+.myspace-photo-frame {
+  border: 4px solid #000;
+  padding: 4px;
+  background: linear-gradient(45deg, #ff006e, #8338ec, #3a86ff);
+}
+
+.myspace-photo-inner {
+  border: 2px solid #000;
+  background: #fff;
+  padding: 2px;
+}
+
+.myspace-online-now {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #00ff00;
+  color: #000;
+  padding: 0.25rem 0.5rem;
+  font-family: 'VT323', monospace;
+  font-size: 0.9rem;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0.7; }
+}
+
+.myspace-mood {
+  background: #ffffcc;
+  border: 1px dashed #999;
+  padding: 0.5rem;
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.85rem;
+}
+
+.myspace-blinkies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  background: #000;
+}
+
+.myspace-blinkie {
+  background: linear-gradient(90deg, #ff006e, #8338ec);
+  color: white;
+  padding: 0.25rem 0.5rem;
+  font-family: 'VT323', monospace;
+  font-size: 0.8rem;
+  animation: sparkle 0.5s infinite alternate;
+}
+
+@keyframes sparkle {
+  from { opacity: 0.8; }
+  to { opacity: 1; }
+}
+
+.myspace-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  font-family: 'VT323', monospace;
+}
+
+.myspace-stat {
+  background: #eee;
+  padding: 0.5rem;
+  text-align: center;
+  border: 1px solid #999;
+}
+
+.myspace-stat-value {
+  font-size: 1.5rem;
+  color: #ff006e;
+}
+
+.myspace-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.myspace-link {
+  background: linear-gradient(180deg, #4a4a4a 0%, #2a2a2a 100%);
+  color: #00ffff;
+  padding: 0.5rem 1rem;
+  font-family: 'VT323', monospace;
+  border: 2px outset #666;
+  text-decoration: none;
+  transition: all 0.1s;
+}
+
+.myspace-link:hover {
+  background: linear-gradient(180deg, #5a5a5a 0%, #3a3a3a 100%);
+  color: #ff00ff;
+  border-style: inset;
+}
+
+.myspace-interests-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.9rem;
+}
+
+.myspace-interests-table td {
+  border: 1px solid #ccc;
+  padding: 0.5rem;
+  vertical-align: top;
+}
+
+.myspace-interests-table td:first-child {
+  background: #f0f0f0;
+  font-weight: bold;
+  width: 120px;
+  font-family: 'VT323', monospace;
+}
+
+.myspace-music-player {
+  background: #000;
+  border: 2px solid #333;
+  padding: 0.5rem;
+}
+
+.myspace-marquee {
+  background: linear-gradient(90deg, #ff006e, #8338ec, #3a86ff, #8338ec, #ff006e);
+  background-size: 200% 100%;
+  animation: gradient-scroll 3s linear infinite;
+  color: white;
+  padding: 0.5rem;
+  font-family: 'VT323', monospace;
+  text-align: center;
+  overflow: hidden;
+}
+
+@keyframes gradient-scroll {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+/* Loading spinner - retro style */
+.loading-retro {
+  width: 40px;
+  height: 40px;
+  border: 4px solid var(--win95-gray);
+  border-top: 4px solid var(--win95-blue);
+  border-radius: 0;
+  animation: spin 1s steps(8) infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Toast customization */
+[data-sonner-toast] {
+  font-family: 'VT323', monospace !important;
+  font-size: 1.1rem !important;
+  background: var(--terminal) !important;
+  color: var(--terminal-green) !important;
+  border: 2px solid var(--terminal-green) !important;
+  border-radius: 0 !important;
+}
+
+/* Sticky header */
+.sticky-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--paper);
+  border-bottom: 2px solid var(--ink);
+}
+
+/* Stamp effect */
+.stamp {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border: 3px solid currentColor;
+  border-radius: 0;
+  transform: rotate(-5deg);
+  opacity: 0.8;
+  font-family: 'Special Elite', cursive;
+}
+
+/* File type icons */
+.file-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--win95-gray);
+  border: 2px solid;
+  border-top-color: var(--win95-border-light);
+  border-left-color: var(--win95-border-light);
+  border-bottom-color: var(--win95-border-dark);
+  border-right-color: var(--win95-border-dark);
+}

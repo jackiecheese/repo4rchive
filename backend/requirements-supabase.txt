@@ -1,0 +1,14 @@
+# Small, tested dependency set for the Supabase-backed FastAPI app and tests.
+# Keeps unrelated scaffold dependencies out of the local setup.
+asyncpg==0.30.0
+email-validator==2.3.0
+fastapi==0.110.1
+httpx==0.28.1
+pillow==11.3.0
+pydantic==2.12.5
+pymongo==4.5.0
+python-dotenv==1.2.1
+python-multipart==0.0.20
+pytest==8.4.2
+requests==2.32.5
+uvicorn==0.25.0
